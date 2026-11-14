@@ -1,0 +1,90 @@
+﻿timestamp,model,prompt,latency_seconds,tokens_generated,tokens_per_second,ram_before_gb,ram_after_gb,ram_change_gb,status,response
+2026-11-13T12:03:54.087436,qwen2.5:1.5b,Explain artificial intelligence in simple language.,20.194,121,14.797,6.899,7.242,0.343,success,"Artificial Intelligence (AI) is a branch of computer science that focuses on creating machines that can perform tasks that typically require human intelligence. These tasks include understanding natural language, recognizing patterns, making decisions, and even learning from experience. AI systems can be trained to recognize images, understand speech, and make predictions based on data. They can also be used to automate processes, improve decision-making, and enhance customer service. The goal of AI is to create machines that can think and act like humans, making them capable of solving complex problems and making decisions that would be difficult or impossible for humans to do."
+2026-11-13T12:04:22.209153,qwen2.5:1.5b,Explain how RAG works in an enterprise AI platform.,26.113,367,14.201,7.247,7.239,-0.008,success,"RAG, or Retrieval-Augmented Generation, is a type of AI technology that combines the strengths of both retrieval and generation to improve the quality and relevance of generated text. In the context of an enterprise AI platform, RAG can be used to enhance the accuracy and relevance of AI-generated responses to user queries.
+
+Here's how RAG works in an enterprise AI platform:
+
+1. **Retrieval**: The first step involves using a large-scale knowledge base or a pre-trained language model to retrieve relevant information from a database or a knowledge graph. This could be anything from a company's internal knowledge base to external sources like the internet.
+
+2. **Augmentation**: Once the relevant information is retrieved, it is then augmented with the generated text. This means that the AI model uses the retrieved information as context to generate a more accurate and relevant response.
+
+3. **Generation**: The AI model then generates a response based on the augmented information. This response is typically more accurate and relevant because it is informed by the context provided by the retrieved information.
+
+4. **Relevance and Accuracy**: The combination of retrieval and generation in RAG helps to ensure that the generated text is not only accurate but also relevant to the user's query. This is particularly useful in enterprise settings where the context of the query is often important.
+
+5. **Integration**: RAG can be integrated into an enterprise AI platform in various ways, such as as a plugin or a module that can be easily accessed by other AI models or applications.
+
+6. **Performance**: RAG can significantly improve the performance of AI models in enterprise settings by providing more accurate and relevant responses to user queries.
+
+In summary, RAG works by combining the strengths of retrieval and generation to improve the quality and relevance of generated text, making it a powerful tool for enterprise AI platforms."
+2026-11-13T12:04:43.860071,qwen2.5:1.5b,What are three ways to protect confidential company documents?,19.644,262,13.488,7.321,7.388,0.068,success,"There are several effective ways to protect confidential company documents, ensuring their security and confidentiality. Here are three common methods:
+
+1. **Implement Strong Access Controls**: Limit access to sensitive documents to only those who need it for their job responsibilities. Use role-based access control (RBAC) to ensure that employees can only access the information they need to perform their duties. This can be achieved through the use of role-based access control (RBAC) systems, which restricts access based on job roles and responsibilities.
+
+2. **Use Encryption**: Encrypting sensitive documents can protect them from unauthorized access. This involves converting the data into a code that can only be deciphered with a specific key. This method is particularly useful when documents are shared over the internet or when they are stored on unsecured servers.
+
+3. **Implement a Document Management System (DMS)**: A DMS is a system designed to manage and secure documents. It can be used to track document usage, set access permissions, and ensure that only authorized personnel can access sensitive information. This system can also provide features such as version control, which allows for the tracking of changes made to documents over time.
+
+By implementing these three methods, companies can significantly enhance the security of their confidential documents, ensuring that they remain protected from unauthorized access and use."
+2026-11-13T12:05:24.651963,llama3.2:1b,Explain artificial intelligence in simple language.,38.786,371,12.534,7.346,7.422,0.075,success,"Artificial intelligence (AI) is a way to create machines that can think and act like humans. It's like a super smart computer that can learn and get better at doing things on its own.
+
+Imagine you have a robot vacuum cleaner. It can move around, pick up dirt and dust, and even learn where it's been before to make sure it doesn't get stuck in the same spot again. That's kind of like how AI works.
+
+There are different types of AI, but they all share some common things:
+
+1. Learning: AI can learn from data, like pictures or words, to get better at doing things.
+2. Problem-solving: AI can figure out how to solve problems, like finding the shortest path to a destination.
+3. Decision-making: AI can make decisions, like choosing the best route to take or what to do in a situation.
+
+There are also different levels of AI, like:
+
+1. Narrow AI: This is like a simple robot that can only do one thing, like playing a game or recognizing pictures.
+2. General AI: This is like a super smart robot that can do many things, like playing games, recognizing pictures, and even learning new things.
+3. Superintelligence: This is like a robot that's so smart it could solve any problem in the world, even if it takes a long time.
+
+AI is used in many areas, like:
+
+1. Virtual assistants: Like Siri or Alexa, that can answer questions and control devices.
+2. Self-driving cars: That can drive themselves and avoid accidents.
+3. Medical diagnosis: That can help doctors diagnose diseases and make treatment plans.
+4. Language translation: That can translate languages in real-time.
+
+Overall, AI is a way to create machines that can think and act like humans, and it's changing the world in many ways."
+2026-11-13T12:06:19.048217,llama3.2:1b,Explain how RAG works in an enterprise AI platform.,52.391,643,12.358,7.443,7.459,0.016,success,"RAG (Risk and Governance) is a critical component of an enterprise AI platform, playing a vital role in ensuring the responsible and ethical development, deployment, and management of AI systems. Here's an overview of how RAG works in an enterprise AI platform:
+
+**What is RAG?**
+
+RAG stands for Risk and Governance, which is a set of principles, policies, and procedures that govern the development, deployment, and use of AI systems. It ensures that AI systems are designed, trained, and deployed in a way that minimizes risks, protects sensitive data, and aligns with organizational values and regulations.
+
+**Key components of RAG in an enterprise AI platform:**
+
+1. **Risk Assessment**: Identifying potential risks associated with AI systems, such as bias, fairness, transparency, and security. This involves analyzing data, models, and algorithms to determine the likelihood and potential impact of these risks.
+2. **Governance Framework**: Establishing a governance structure that defines roles, responsibilities, and processes for AI development, deployment, and management. This includes setting standards for data quality, model interpretability, and transparency.
+3. **Data Governance**: Implementing policies and procedures for managing and protecting sensitive data, including data quality, data sharing, and data anonymization.
+4. **Model Governance**: Establishing guidelines for model development, deployment, and maintenance, including model interpretability, explainability, and transparency.
+5. **Testing and Validation**: Conducting thorough testing and validation of AI systems to ensure they meet the required standards and are free from errors or biases.
+6. **Monitoring and Review**: Regularly monitoring AI systems for performance, security, and compliance, and reviewing and updating policies and procedures as needed.
+
+**How RAG works in an enterprise AI platform:**
+
+1. **Data Collection**: Gathering data from various sources, including customer interactions, market research, and operational data.
+2. **Data Preprocessing**: Cleaning, transforming, and preparing the data for use in AI models.
+3. **Model Development**: Building and training AI models using machine learning algorithms and techniques.
+4. **Model Deployment**: Deploying the trained models in the enterprise AI platform.
+5. **Risk Assessment and Governance**: Conducting regular risk assessments and governance reviews to ensure the AI system is aligned with organizational policies and standards.
+6. **Testing and Validation**: Conducting thorough testing and validation of the AI system to ensure it meets the required standards.
+7. **Monitoring and Review**: Continuously monitoring the AI system for performance, security, and compliance, and reviewing and updating policies and procedures as needed.
+
+**Benefits of RAG in an enterprise AI platform:**
+
+1. **Improved Trust**: RAG helps build trust among stakeholders by demonstrating a commitment to responsible AI development and deployment.
+2. **Reduced Risk**: By identifying and mitigating potential risks, RAG helps reduce the likelihood of AI-related errors or biases.
+3. **Increased Transparency**: RAG promotes transparency by providing clear guidelines and standards for AI development and deployment.
+4. **Better Decision-Making**: RAG enables organizations to make informed decisions about AI investments and deployments, based on a thorough understanding of the risks and benefits."
+2026-11-13T12:06:37.877715,llama3.2:1b,What are three ways to protect confidential company documents?,16.824,228,13.734,7.461,7.48,0.019,success,"Here are three ways to protect confidential company documents:
+
+1. **Secure Storage**: Store confidential documents in a secure location, such as a locked filing cabinet or a safe. Make sure the location is not easily accessible to unauthorized individuals, and consider using a combination lock or digital lock to add an extra layer of security. Consider using a secure document storage service or a cloud storage service with robust security features, such as encryption and access controls.
+
+2. **Password Protection**: Protect confidential documents with strong passwords or encryption. Use a password manager to generate and store unique, complex passwords for each document. Consider using a document management system that allows you to password-protect documents and set access controls, such as who can view, edit, or delete the document.
+
+3. **Digital Rights Management (DRM)**: Use digital rights management (DRM) software to protect confidential documents from unauthorized access. DRM software can encrypt documents, set access controls, and track changes made to the document. Some popular DRM software options include Adobe Acrobat, Microsoft Office 365, and Google Docs. These tools can help prevent unauthorized sharing or printing of confidential documents."

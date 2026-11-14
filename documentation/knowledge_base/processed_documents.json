@@ -1,0 +1,16 @@
+[
+    {
+        "id": "3f49410c495b59068e113f49139aea8d504ca9c63d80ac748f33ef9c4b4910cb",
+        "source": "employee_handbook.txt",
+        "chunk_number": 1,
+        "content": "EMPLOYEE HANDBOOK\n\n1. Working Hours\nEmployees work from 9:00 AM to 6:00 PM, Monday to Friday.\n\n2. Leave Policy\nEmployees receive 20 paid leaves per year.\nLeave requests must be submitted to the reporting manager.\n\n3. Work From Home\nEmployees can request work from home with manager approval.\n\n4. Data Security\nEmployees must not share company passwords.\nConfidential company documents must only be accessed by authorized employees.\n\n5. IT Support\nEmployees can contact the IT department for technical",
+        "access_level": "employee"
+    },
+    {
+        "id": "4e8455675e9966d714582a7ff073b60d8e56bc83772c07db68ddd29146a1e2fe",
+        "source": "employee_handbook.txt",
+        "chunk_number": 2,
+        "content": "employees.\n\n5. IT Support\nEmployees can contact the IT department for technical issues.",
+        "access_level": "employee"
+    }
+]

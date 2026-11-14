@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise AI | Admin Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#20283a;font-family:'DM Sans',sans-serif}
+.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{width:min(420px,100%);background:white;border:1px solid #e8edf4;border-radius:16px;padding:30px;box-shadow:0 12px 40px #17203312}
+.login-card h1{font-size:24px}
+.login-card p{font-size:13px;color:#8290a5;line-height:1.6}
+.field{display:flex;flex-direction:column;gap:7px}
+.login-card .field{margin:16px 0}
+label{font-size:12px;font-weight:600}
+input,textarea,select{font-family:inherit;border:1px solid #dfe5ef;border-radius:8px;padding:12px;font-size:13px;outline:none;background:white;color:#20283a;width:100%}
+textarea{resize:vertical;min-height:90px}
+button{font-family:inherit;border:0;border-radius:8px;padding:11px 17px;background:#4569e8;color:white;font-weight:600;font-size:12px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.login-card button{width:100%}
+.secondary{background:#edf2ff;color:#4569e8}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#111827;color:white;padding:25px 17px}
+.brand{font-size:20px;font-weight:800;margin:8px 5px 45px}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#8290a5;margin:22px 10px 12px}
+.nav{display:block;padding:13px 12px;border-radius:9px;color:#cbd5e1;font-size:13px;margin-bottom:6px;text-decoration:none}
+.nav:hover,.nav.active{background:#263653;color:white}
+.main{flex:1;min-width:0}
+header{height:72px;background:white;border-bottom:1px solid #e8edf4;display:flex;align-items:center;justify-content:space-between;padding:0 35px}
+header strong{font-size:14px}
+header span{font-size:12px;color:#8290a5}
+.content{max-width:1100px;margin:auto;padding:38px 35px}
+.eyebrow{color:#4569e8;font-size:11px;font-weight:800;letter-spacing:1.3px}
+h1{font-size:29px;margin:10px 0}
+.subtitle{color:#8290a5;font-size:13px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:27px 0}
+.card,.panel{background:white;border:1px solid #e8edf4;border-radius:13px;padding:21px}
+.card small{color:#8290a5;font-size:11px}
+.card h2{margin:10px 0 0;font-size:25px}
+.panel{margin-bottom:20px}
+.panel h3{font-size:16px;margin:0 0 7px}
+.panel p{color:#8290a5;font-size:12px;margin:0 0 18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.full{grid-column:1/-1}
+.upload{border:1.5px dashed #b9c8e8;background:#f8faff;border-radius:11px;padding:30px;text-align:center}
+.upload strong{display:block;margin:9px}
+.upload small{color:#8290a5}
+.document{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #edf0f5;font-size:12px;gap:10px}
+.status{color:#15945b;font-size:11px}
+.note{background:#eef3ff;color:#4663b5;padding:13px;border-radius:8px;font-size:11px;line-height:1.6;margin-top:14px}
+.notice{display:none;margin-top:13px;padding:12px;border-radius:8px;background:#e8f7ee;color:#147d49;font-size:12px}
+.notice.error{display:block;background:#fff0f0;color:#b42318}
+.top-actions{display:flex;align-items:center;gap:12px}
+.logout{padding:8px 12px}
+@media(max-width:750px){
+.sidebar{width:65px;padding:20px 7px}
+.brand{font-size:0}
+.nav-label,.nav span{display:none}
+.nav{text-align:center}
+.content{padding:25px 15px}
+.cards{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+header{padding:0 15px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-wrap">
+<form class="login-card" id="loginForm">
+<div class="eyebrow">ENTERPRISE AI</div>
+<h1>Administrator Login</h1>
+<p>Sign in to manage company documents and policies.</p>
+<div class="field">
+<label for="username">Username</label>
+<input id="username" autocomplete="username" required value="admin">
+</div>
+<div class="field">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required placeholder="Enter admin password">
+</div>
+<button id="loginButton" type="submit">Sign in</button>
+<div id="loginNotice" class="notice"></div>
+</form>
+</div>
+
+<div id="dashboard" class="layout hidden">
+<aside class="sidebar">
+<div class="brand">✦ Enterprise AI</div>
+<div class="nav-label">ADMINISTRATION</div>
+<a class="nav active" href="#dashboardTop">▦ &nbsp; <span>Dashboard</span></a>
+<a class="nav" href="#documents">▤ &nbsp; <span>Documents</span></a>
+<a class="nav" href="#policies">⚙ &nbsp; <span>Company Policies</span></a>
+<div class="nav-label">WORKSPACE</div>
+<a class="nav" href="/app/">✧ &nbsp; <span>AI Assistant</span></a>
+</aside>
+
+<main class="main">
+<header>
+<strong>Administration / Dashboard</strong>
+<div class="top-actions">
+<span>Administrator · Local workspace</span>
+<button class="secondary logout" id="logoutButton" type="button">Log out</button>
+</div>
+</header>
+
+<div class="content" id="dashboardTop">
+<div class="eyebrow">COMPANY MANAGEMENT</div>
+<h1>Admin Dashboard</h1>
+<div class="subtitle">Manage company knowledge, documents and policies from one place.</div>
+
+<div class="cards">
+<div class="card"><small>DOCUMENT MANAGEMENT</small><h2>Upload</h2><small>Add company documents</small></div>
+<div class="card"><small>POLICY MANAGEMENT</small><h2>Edit</h2><small>Configure company rules</small></div>
+<div class="card"><small>KNOWLEDGE BASE</small><h2>Update</h2><small>Refresh AI knowledge</small></div>
+</div>
+
+<section class="panel" id="documents">
+<h3>Upload Company Documents</h3>
+<p>Add your employee handbook, IT policies, HR documents and other company information.</p>
+<div class="upload">
+<div style="font-size:27px">☁</div>
+<strong>Select company documents</strong>
+<small>Supported formats: PDF, DOCX, TXT</small>
+<br><br>
+<input type="file" id="documentsInput" accept=".pdf,.docx,.txt" multiple>
+<br><br>
+<button id="uploadButton" type="button">Upload Documents</button>
+<div id="uploadNotice" class="notice"></div>
+</div>
+</section>
+
+<section class="panel">
+<h3>Uploaded Company Documents</h3>
+<p>Documents currently available in the company knowledge base.</p>
+<div id="documentList" class="subtitle">Loading documents...</div>
+</section>
+
+<section class="panel" id="policies">
+<h3>Company Policy Editor</h3>
+<p>Enter your company's current policies.</p>
+<div class="form-grid">
+<div class="field">
+<label for="company">Company Name</label>
+<input id="company" placeholder="Enter company name">
+</div>
+<div class="field">
+<label for="leaves">Annual Paid Leaves</label>
+<input id="leaves" type="number" min="0" placeholder="Example: 20">
+</div>
+<div class="field">
+<label for="hours">Working Hours</label>
+<input id="hours" placeholder="Example: 9 AM - 6 PM">
+</div>
+<div class="field">
+<label for="wfh">Work From Home Policy</label>
+<select id="wfh">
+<option value="">Select policy</option>
+<option>Allowed with manager approval</option>
+<option>Two days per week</option>
+<option>Fully remote</option>
+<option>Not allowed</option>
+<option>Other - see additional details</option>
+</select>
+</div>
+<div class="field full">
+<label for="additional">Additional Company Policies</label>
+<textarea id="additional" placeholder="Enter additional HR, IT, security or other company policies..."></textarea>
+</div>
+<div class="full">
+<button id="savePolicyButton" type="button">Save Company Policies</button>
+<button class="secondary" id="loadPolicyButton" type="button">Load Saved Policies</button>
+<div id="policyNotice" class="notice"></div>
+</div>
+</div>
+<div class="note">Policy information should be reviewed and approved by an authorized company administrator before employees rely on it.</div>
+</section>
+</div>
+</main>
+</div>
+
+<script>
+const TOKEN_KEY = "enterprise_admin_token";
+let token = localStorage.getItem(TOKEN_KEY) || "";
+const $ = id => document.getElementById(id);
+
+function showNotice(element, message, isError=false) {
+element.textContent = message;
+element.className = "notice" + (isError ? " error" : "");
+element.style.display = "block";
+}
+
+function setLoggedIn(value) {
+$("loginScreen").classList.toggle("hidden", value);
+$("dashboard").classList.toggle("hidden", !value);
+}
+
+function logout(showMessage=true) {
+token = "";
+localStorage.removeItem(TOKEN_KEY);
+setLoggedIn(false);
+if(showMessage) {
+$("password").value = "";
+showNotice($("loginNotice"), "You have been logged out.");
+}
+}
+
+async function apiFetch(path, options={}) {
+const headers = new Headers(options.headers || {});
+if(token) headers.set("Authorization", "Bearer " + token);
+const response = await fetch(path, {...options, headers});
+if(response.status === 401 || response.status === 403) {
+const data = await response.json().catch(() => ({}));
+if(response.status === 401) logout(false);
+throw new Error(data.detail || "Access denied. Please sign in again.");
+}
+return response;
+}
+
+async function login(event) {
+event.preventDefault();
+const button = $("loginButton");
+button.disabled = true;
+button.textContent = "Signing in...";
+try {
+const response = await fetch("/login", {
+method: "POST",
+headers: {"Content-Type":"application/json"},
+body: JSON.stringify({
+username: $("username").value.trim(),
+password: $("password").value
+})
+});
+const data = await response.json().catch(() => ({}));
+if(!response.ok) throw new Error(data.detail || "Login failed.");
+if(!data.access_token) throw new Error("No access token received.");
+token = data.access_token;
+localStorage.setItem(TOKEN_KEY, token);
+setLoggedIn(true);
+await refreshDashboard();
+} catch(error) {
+showNotice($("loginNotice"), error.message, true);
+} finally {
+button.disabled = false;
+button.textContent = "Sign in";
+}
+}
+
+async function loadDocuments() {
+const list = $("documentList");
+list.textContent = "Loading documents...";
+try {
+const response = await apiFetch("/admin/documents");
+const data = await response.json();
+list.innerHTML = "";
+if(!data.documents || data.documents.length === 0) {
+list.textContent = "No documents uploaded yet.";
+return;
+}
+data.documents.forEach(doc => {
+const row = document.createElement("div");
+row.className = "document";
+const name = document.createElement("strong");
+name.textContent = "▤ " + doc.name;
+const size = document.createElement("span");
+size.className = "status";
+size.textContent = doc.size_kb + " KB";
+row.append(name, size);
+list.appendChild(row);
+});
+} catch(error) {
+list.textContent = error.message;
+}
+}
+
+async function uploadDocuments() {
+const files = $("documentsInput").files;
+const notice = $("uploadNotice");
+if(!files.length) {
+showNotice(notice, "Please select at least one document.", true);
+return;
+}
+const button = $("uploadButton");
+button.disabled = true;
+let succeeded = 0;
+const errors = [];
+showNotice(notice, "Uploading documents...");
+try {
+for(const file of files) {
+const form = new FormData();
+form.append("file", file);
+try {
+const response = await apiFetch("/admin/upload", {
+method: "POST",
+body: form
+});
+const data = await response.json().catch(() => ({}));
+if(!response.ok) throw new Error(data.detail || "Upload failed.");
+succeeded++;
+} catch(error) {
+errors.push(file.name + ": " + error.message);
+}
+}
+await loadDocuments();
+if(errors.length) {
+showNotice(notice, succeeded + " uploaded. " + errors.join(" | "), true);
+} else {
+showNotice(notice, "All " + succeeded + " document(s) uploaded successfully.");
+}
+$("documentsInput").value = "";
+} finally {
+button.disabled = false;
+}
+}
+
+async function savePolicy() {
+const policy = {
+company: $("company").value.trim(),
+leaves: $("leaves").value,
+hours: $("hours").value.trim(),
+wfh: $("wfh").value,
+additional: $("additional").value.trim()
+};
+if(!policy.company) {
+showNotice($("policyNotice"), "Please enter your company name.", true);
+return;
+}
+const button = $("savePolicyButton");
+button.disabled = true;
+try {
+const response = await apiFetch("/admin/policy", {
+method: "POST",
+headers: {"Content-Type":"application/json"},
+body: JSON.stringify(policy)
+});
+const data = await response.json().catch(() => ({}));
+if(!response.ok) throw new Error(data.detail || "Could not save policy.");
+showNotice($("policyNotice"), data.message || "Company policy saved.");
+} catch(error) {
+showNotice($("policyNotice"), error.message, true);
+} finally {
+button.disabled = false;
+}
+}
+
+async function loadPolicy() {
+try {
+const response = await apiFetch("/admin/policy");
+const policy = await response.json();
+$("company").value = policy.company || "";
+$("leaves").value = policy.leaves || "";
+$("hours").value = policy.hours || "";
+$("wfh").value = policy.wfh || "";
+$("additional").value = policy.additional || "";
+showNotice($("policyNotice"), "Saved company policies loaded.");
+} catch(error) {
+showNotice($("policyNotice"), error.message, true);
+}
+}
+
+async function refreshDashboard() {
+await Promise.all([loadDocuments(), loadPolicy()]);
+}
+
+$("loginForm").addEventListener("submit", login);
+$("logoutButton").addEventListener("click", () => logout(true));
+$("uploadButton").addEventListener("click", uploadDocuments);
+$("savePolicyButton").addEventListener("click", savePolicy);
+$("loadPolicyButton").addEventListener("click", loadPolicy);
+
+if(token) {
+setLoggedIn(true);
+refreshDashboard();
+} else {
+setLoggedIn(false);
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Studio | Enterprise AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#302820;
+  --muted:#81766B;
+  --paper:#F3EEE6;
+  --line:#E3D8CA;
+  --coral:#A85F43;
+  --plum:#72513D;
+  --blue:#98765B;
+  --green:#6C8D58;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.login-screen{
+  min-height:100vh;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(circle at 15% 20%,#D9E2B7 0,transparent 30%),
+  radial-gradient(circle at 85% 12%,#9CBFC0 0,transparent 31%),
+  linear-gradient(135deg,#F3EEE6,#E5E8DD);
+}
+.login-card{
+  width:min(430px,100%);background:#ffffffeb;border:1px solid #fff;
+  border-radius:24px;padding:36px;box-shadow:0 25px 70px #473a3a20;
+  backdrop-filter:blur(14px);
+}
+.brand-mark{
+  width:44px;height:44px;border-radius:15px;display:grid;place-items:center;
+  color:white;background:linear-gradient(135deg,#A85F43,#72513D);font-size:23px;
+}
+.login-card h1{font:800 28px Manrope;margin:22px 0 8px}
+.login-card p{color:var(--muted);font-size:14px;line-height:1.65}
+.field{display:grid;gap:8px;margin:18px 0}
+.field label{font-size:12px;font-weight:700}
+.field input,.field textarea,.field select{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:13px 14px;outline:none;color:var(--ink);
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--plum);box-shadow:0 0 0 3px #72513D1c;
+}
+.primary{
+  border:0;border-radius:12px;padding:12px 18px;color:white;font-weight:700;
+  background:linear-gradient(110deg,var(--coral),#c87991 55%,var(--plum));
+  box-shadow:0 8px 18px #72513D28;
+}
+.primary:hover{filter:saturate(1.12);transform:translateY(-1px)}
+.login-card .primary{width:100%;margin-top:8px}
+.error{color:#b33a43;font-size:12px;min-height:18px}
+
+.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+.sidebar{
+  padding:25px 18px;background:#E9E0D4;border-right:1px solid #DDD1C3;
+  display:flex;flex-direction:column;min-height:100vh;
+}
+.brand{display:flex;align-items:center;gap:11px;font:800 17px Manrope;padding:4px 7px 38px}
+.brand .brand-mark{width:38px;height:38px;border-radius:13px}
+.nav-caption{font-size:10px;letter-spacing:1.5px;color:#8C7B6D;font-weight:800;padding:0 10px 10px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;text-decoration:none;color:#67584C;
+  padding:12px 13px;border-radius:12px;margin:3px 0;font-size:13px;font-weight:600;
+}
+.nav-item:hover,.nav-item.active{background:#fff;color:#72513D;box-shadow:0 5px 18px #5342380b}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.sidebar-foot{
+  margin-top:auto;padding:16px 10px 4px;border-top:1px solid #e2d8d1;
+  color:#8b898e;font-size:11px;line-height:1.6;
+}
+.local-dot{display:inline-block;width:7px;height:7px;background:#49a77c;border-radius:50%;margin-right:6px}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  height:70px;padding:0 38px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);background:#F3EEE6e8;backdrop-filter:blur(10px);
+}
+.crumb{font-size:12px;color:var(--muted)}
+.top-right{display:flex;align-items:center;gap:13px;font-size:12px;color:var(--muted)}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#E7DED1;color:#72513D;font-weight:800}
+.logout{border:1px solid var(--line);background:white;color:#6f6670;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:700}
+
+.workspace{width:min(1080px,calc(100% - 64px));margin:0 auto;padding:42px 0 50px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;color:var(--coral)}
+.page-title{font:800 31px Manrope;letter-spacing:-1px;margin:10px 0 7px}
+.subtitle{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 27px}
+
+.welcome{
+  position:relative;overflow:hidden;border-radius:23px;padding:31px 35px;
+  background:linear-gradient(112deg,#72513D 0%,#98765B 58%,#6C8D58 100%);
+  color:white;min-height:175px;box-shadow:0 18px 45px #315B6320;
+}
+.welcome:after{
+  content:"";position:absolute;width:350px;height:140px;border:1px solid #ffffff65;
+  border-radius:50%;right:-50px;top:20px;transform:rotate(-24deg);
+  box-shadow:0 0 0 13px #ffffff0c,0 0 0 27px #ffffff0c;
+}
+.welcome-content{position:relative;z-index:1}
+.welcome h1{font:700 29px Manrope;margin:12px 0 8px;letter-spacing:-1px}
+.welcome p{font-size:12px;line-height:1.7;color:#fffF;max-width:540px;margin:0}
+.welcome .eyebrow{color:#fff;opacity:.85}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.stat-card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.stat-top{display:flex;align-items:center;justify-content:space-between}
+.stat-label{font-size:11px;color:var(--muted);font-weight:600}
+.stat-icon{width:32px;height:32px;display:grid;place-items:center;background:#F2EAE1;border-radius:10px}
+.stat-number{font:800 27px Manrope;margin-top:12px}
+.stat-note{font-size:10px;color:var(--muted);margin-top:3px}
+
+.panel{
+  background:white;border:1px solid var(--line);border-radius:18px;
+  padding:23px;margin-top:18px;
+}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.panel-heading h2{font:700 17px Manrope;margin:0}
+.panel-heading p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.small-button{
+  border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;
+  color:var(--plum);font-size:11px;font-weight:700;
+}
+.small-button:hover{background:#F7F2EC}
+.upload-grid{display:grid;grid-template-columns:1fr 200px;gap:13px;align-items:end}
+.field{margin:0 0 14px}
+.field input[type=file]{padding:11px;background:#FBF9F6}
+.upload-button{width:100%;height:44px;margin-bottom:14px}
+.helper{font-size:10px;color:var(--muted);line-height:1.6;margin-top:5px}
+.notice{
+  border-radius:12px;background:#F6F0E8;border:1px solid #E9DDCE;
+  padding:12px 14px;font-size:11px;line-height:1.6;color:#77614D;margin-top:14px;
+}
+.status-message{font-size:11px;line-height:1.5;margin-top:12px;min-height:17px}
+.success{color:#47805C}.failure{color:#B33A43}
+
+.document-list{display:flex;flex-direction:column;gap:9px}
+.document-row{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  border:1px solid #EEE7DF;border-radius:13px;padding:13px 14px;
+}
+.document-left{display:flex;align-items:center;gap:12px;min-width:0}
+.document-icon{width:36px;height:36px;border-radius:11px;background:#F2EAE1;display:grid;place-items:center}
+.document-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.document-meta{font-size:10px;color:var(--muted);margin-top:4px}
+.access-pill{font-size:9px;font-weight:800;border-radius:99px;padding:6px 9px;white-space:nowrap}
+.employee-pill{background:#E7EEDB;color:#496B4E}
+.admin-pill{background:#F5E6DC;color:#A85F43}
+.empty-state{text-align:center;padding:25px 10px;color:var(--muted);font-size:12px}
+
+textarea.policy-editor{min-height:170px;resize:vertical;line-height:1.6}
+.save-button{margin-top:3px}
+.footer-note{text-align:center;color:#a09aa0;font-size:10px;padding:22px 0}
+
+@media(max-width:900px){
+  .workspace{width:calc(100% - 42px)}
+  .upload-grid{grid-template-columns:1fr}
+  .upload-button{margin:0 0 14px}
+}
+@media(max-width:650px){
+  .app{grid-template-columns:68px minmax(0,1fr)}
+  .sidebar{padding:18px 7px}
+  .brand{padding:3px 7px 30px}
+  .brand-name,.nav-caption,.nav-text,.sidebar-foot{display:none}
+  .nav-item{justify-content:center;padding:13px 4px}
+  .topbar{padding:0 14px}
+  .workspace{width:calc(100% - 28px);padding-top:24px}
+  .stats{grid-template-columns:1fr}
+  .welcome{padding:25px 23px}
+  .welcome h1{font-size:25px}
+  .panel{padding:17px}
+  .page-title{font-size:26px}
+  .top-right #roleLabel{display:none}
+  .document-row{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <div class="brand-mark">✦</div>
+    <h1>Admin studio.</h1>
+    <p>Manage your company's knowledge base, document access and workspace policies.</p>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" placeholder="Admin username" required>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Admin password" required>
+    </div>
+
+    <button class="primary" id="loginButton" type="submit">Open admin studio ↗</button>
+    <div class="error" id="loginError"></div>
+  </form>
+</div>
+
+<!-- ADMIN APPLICATION -->
+<div class="app hidden" id="adminApp">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <span class="brand-name">Knowledge Studio</span>
+    </div>
+
+    <div class="nav-caption">WORKSPACE</div>
+    <a class="nav-item" href="/app/">
+      <span class="nav-icon">✧</span>
+      <span class="nav-text">AI Assistant</span>
+    </a>
+
+    <a class="nav-item active" href="#documents">
+      <span class="nav-icon">▤</span>
+      <span class="nav-text">Documents</span>
+    </a>
+
+    <div class="nav-caption" style="margin-top:25px">MANAGE</div>
+    <a class="nav-item active" href="#admin">
+      <span class="nav-icon">⌘</span>
+      <span class="nav-text">Admin studio</span>
+    </a>
+
+    <div class="sidebar-foot">
+      Administrator workspace<br><br>
+      <span class="local-dot"></span> Local AI mode
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">Workspace&nbsp; / &nbsp;<strong>Admin Studio</strong></div>
+      <div class="top-right">
+        <span id="roleLabel">ADMIN ACCOUNT</span>
+        <div class="avatar">A</div>
+        <button class="logout" onclick="logout()">Log out</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="welcome">
+        <div class="welcome-content">
+          <div class="eyebrow">CONTROL YOUR KNOWLEDGE BASE</div>
+          <h1>Your workspace, your rules.</h1>
+          <p>Upload company documents, manage who can access them and update the information used by your AI assistant.</p>
+        </div>
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total documents</span>
+            <span class="stat-icon">▤</span>
+          </div>
+          <div class="stat-number" id="documentCount">—</div>
+          <div class="stat-note">Documents in your knowledge base</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Your role</span>
+            <span class="stat-icon">♙</span>
+          </div>
+          <div class="stat-number" style="font-size:20px">Admin</div>
+          <div class="stat-note">Full document management access</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">AI workspace</span>
+            <span class="stat-icon">✧</span>
+          </div>
+          <div class="stat-number" style="font-size:20px">Local</div>
+          <div class="stat-note">Connected to your local AI setup</div>
+        </div>
+      </div>
+
+      <!-- UPLOAD DOCUMENTS -->
+      <div class="panel" id="documents">
+        <div class="panel-heading">
+          <div>
+            <h2>Add a document</h2>
+            <p>Upload a file to make it searchable by the AI assistant.</p>
+          </div>
+          <span>＋</span>
+        </div>
+
+        <form id="uploadForm">
+          <div class="upload-grid">
+            <div class="field">
+              <label for="documentFile">Choose document</label>
+              <input type="file" id="documentFile" accept=".txt,.pdf,.docx" required>
+              <div class="helper">Supported formats: TXT, PDF and DOCX.</div>
+            </div>
+
+            <div class="field">
+              <label for="accessLevel">Who can access it?</label>
+              <select id="accessLevel">
+                <option value="employee">All employees</option>
+                <option value="admin">Administrators only</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="primary upload-button" type="submit" id="uploadButton">
+            Upload and process document ↗
+          </button>
+        </form>
+
+        <div class="status-message" id="uploadStatus"></div>
+        <div class="notice">
+          <strong>Access control:</strong> Employee documents are available to employees and administrators. Administrator-only documents should only be accessible to administrators.
+        </div>
+      </div>
+
+      <!-- DOCUMENT LIST -->
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Knowledge base</h2>
+            <p>Documents currently available in your workspace.</p>
+          </div>
+          <button class="small-button" onclick="loadDocuments()">↻ Refresh</button>
+        </div>
+
+        <div class="document-list" id="documentList">
+          <div class="empty-state">Loading documents...</div>
+        </div>
+        <div class="status-message" id="documentStatus"></div>
+      </div>
+
+      <!-- COMPANY POLICY -->
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Company policy editor</h2>
+            <p>Update the policy information used by the assistant.</p>
+          </div>
+          <span>✎</span>
+        </div>
+
+        <div class="field">
+          <label for="policyEditor">Policy content</label>
+          <textarea class="policy-editor" id="policyEditor" placeholder="Load your company policy to edit it..."></textarea>
+        </div>
+
+        <button class="primary save-button" onclick="savePolicy()" id="savePolicyButton">
+          Save policy changes
+        </button>
+
+        <button class="small-button" style="margin-left:8px" onclick="loadPolicy()">
+          Reload policy
+        </button>
+
+        <div class="status-message" id="policyStatus"></div>
+
+        <div class="notice">
+          Important: The current company policy file is shared with both employee and administrator queries. Do not put confidential administrator-only information here. Use administrator-restricted documents for sensitive content.
+        </div>
+      </div>
+
+      <div class="footer-note">Enterprise AI · Admin workspace</div>
+    </section>
+  </main>
+</div>
+
+<script>
+const API = "";
+let token = localStorage.getItem("enterprise_admin_token") || "";
+let role = localStorage.getItem("enterprise_user_role") || "";
+
+function headers(){
+  return {"Authorization":"Bearer "+token};
+}
+
+function showAdmin(){
+  $("loginScreen").classList.add("hidden");
+  $("adminApp").classList.remove("hidden");
+  loadDocuments();
+  loadPolicy();
+}
+
+function $(id){
+  return document.getElementById(id);
+}
+
+function logout(){
+  localStorage.removeItem("enterprise_admin_token");
+  localStorage.removeItem("enterprise_user_role");
+  token="";
+  role="";
+  window.location.href="/app/admin.html";
+}
+
+if(token && role==="admin"){
+  showAdmin();
+}else if(token && role!=="admin"){
+  localStorage.removeItem("enterprise_admin_token");
+  localStorage.removeItem("enterprise_user_role");
+  token="";
+  role="";
+}
+
+$("loginForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const button=$("loginButton");
+  button.disabled=true;
+  button.textContent="Signing in...";
+  $("loginError").textContent="";
+
+  try{
+    const response=await fetch(API+"/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        username:$("username").value.trim(),
+        password:$("password").value
+      })
+    });
+
+    const data=await response.json();
+
+    if(!response.ok){
+      throw new Error(data.detail||"Login failed");
+    }
+
+    if(data.role!=="admin"){
+      throw new Error("Administrator access required.");
+    }
+
+    token=data.access_token;
+    role=data.role;
+
+    localStorage.setItem("enterprise_admin_token",token);
+    localStorage.setItem("enterprise_user_role",role);
+
+    showAdmin();
+
+  }catch(error){
+    $("loginError").textContent=error.message;
+  }finally{
+    button.disabled=false;
+    button.textContent="Open admin studio ↗";
+  }
+});
+
+async function loadDocuments(){
+  const list=$("documentList");
+  list.innerHTML='<div class="empty-state">Loading documents...</div>';
+  $("documentStatus").textContent="";
+
+  try{
+    const response=await fetch(API+"/admin/documents",{headers:headers()});
+    const data=await response.json();
+
+    if(response.status===401){
+      logout();
+      return;
+    }
+
+    if(!response.ok){
+      throw new Error(data.detail||"Could not load documents");
+    }
+
+    const documents=Array.isArray(data)?data:(data.documents||[]);
+    $("documentCount").textContent=documents.length;
+
+    if(documents.length===0){
+      list.innerHTML='<div class="empty-state">No documents found. Upload your first document above.</div>';
+      return;
+    }
+
+    list.innerHTML="";
+
+    documents.forEach(doc=>{
+      const name=typeof doc==="string"?doc:(doc.filename||doc.name||"Unnamed document");
+      const access=typeof doc==="string"?"employee":(doc.access_level||"employee");
+      const size=typeof doc==="string"?"":(doc.size?formatSize(doc.size):"");
+
+      const row=document.createElement("div");
+      row.className="document-row";
+
+      const left=document.createElement("div");
+      left.className="document-left";
+
+      const icon=document.createElement("div");
+      icon.className="document-icon";
+      icon.textContent="▤";
+
+      const details=document.createElement("div");
+      details.style.minWidth="0";
+
+      const title=document.createElement("div");
+      title.className="document-name";
+      title.textContent=name;
+
+      const meta=document.createElement("div");
+      meta.className="document-meta";
+      meta.textContent=size||"Available in knowledge base";
+
+      details.append(title,meta);
+      left.append(icon,details);
+
+      const pill=document.createElement("span");
+      pill.className="access-pill "+(access==="admin"?"admin-pill":"employee-pill");
+      pill.textContent=access==="admin"?"ADMIN ONLY":"EMPLOYEE ACCESS";
+
+      row.append(left,pill);
+      list.appendChild(row);
+    });
+
+  }catch(error){
+    list.innerHTML='<div class="empty-state">Could not load documents.</div>';
+    $("documentStatus").textContent=error.message;
+    $("documentStatus").className="status-message failure";
+  }
+}
+
+function formatSize(bytes){
+  if(bytes<1024)return bytes+" B";
+  if(bytes<1024*1024)return (bytes/1024).toFixed(1)+" KB";
+  return (bytes/(1024*1024)).toFixed(1)+" MB";
+}
+
+$("uploadForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const file=$("documentFile").files[0];
+  if(!file){
+    $("uploadStatus").textContent="Please choose a file first.";
+    $("uploadStatus").className="status-message failure";
+    return;
+  }
+
+  const button=$("uploadButton");
+  button.disabled=true;
+  button.textContent="Uploading and processing...";
+
+  $("uploadStatus").textContent="Please wait while the document is processed.";
+  $("uploadStatus").className="status-message";
+
+  try{
+    const formData=new FormData();
+    formData.append("file",file);
+    formData.append("access_level",$("accessLevel").value);
+
+    const response=await fetch(API+"/admin/upload",{
+      method:"POST",
+      headers:headers(),
+      body:formData
+    });
+
+    const data=await response.json();
+
+    if(response.status===401){
+      logout();
+      return;
+    }
+
+    if(!response.ok){
+      throw new Error(data.detail||"Upload failed");
+    }
+
+    $("uploadStatus").textContent=data.message||"Document uploaded and processed successfully.";
+    $("uploadStatus").className="status-message success";
+
+    $("uploadForm").reset();
+    await loadDocuments();
+
+  }catch(error){
+    $("uploadStatus").textContent=error.message;
+    $("uploadStatus").className="status-message failure";
+  }finally{
+    button.disabled=false;
+    button.textContent="Upload and process document ↗";
+  }
+});
+
+async function loadPolicy(){
+  $("policyStatus").textContent="Loading policy...";
+  $("policyStatus").className="status-message";
+
+  try{
+    const response=await fetch(API+"/admin/policy",{headers:headers()});
+    const data=await response.json();
+
+    if(response.status===401){
+      logout();
+      return;
+    }
+
+    if(!response.ok){
+      throw new Error(data.detail||"Could not load policy");
+    }
+
+    const content=typeof data==="string"
+      ?data
+      :(data.content||data.policy||JSON.stringify(data,null,2));
+
+    $("policyEditor").value=content;
+    $("policyStatus").textContent="Policy loaded.";
+    $("policyStatus").className="status-message success";
+
+  }catch(error){
+    $("policyStatus").textContent=error.message;
+    $("policyStatus").className="status-message failure";
+  }
+}
+
+async function savePolicy(){
+  const button=$("savePolicyButton");
+  button.disabled=true;
+  button.textContent="Saving...";
+
+  $("policyStatus").textContent="";
+  $("policyStatus").className="status-message";
+
+  try{
+    const response=await fetch(API+"/admin/policy",{
+      method:"POST",
+      headers:{
+        ...headers(),
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({content:$("policyEditor").value})
+    });
+
+    const data=await response.json();
+
+    if(response.status===401){
+      logout();
+      return;
+    }
+
+    if(!response.ok){
+      throw new Error(data.detail||"Could not save policy");
+    }
+
+    $("policyStatus").textContent=data.message||"Policy saved successfully.";
+    $("policyStatus").className="status-message success";
+
+  }catch(error){
+    $("policyStatus").textContent=error.message;
+    $("policyStatus").className="status-message failure";
+  }finally{
+    button.disabled=false;
+    button.textContent="Save policy changes";
+  }
+}
+</script>
+
+</body>
+</html>

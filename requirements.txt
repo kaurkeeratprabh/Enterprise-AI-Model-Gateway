@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+requests
+python-multipart
+itsdangerous
+sentence-transformers
+numpy
+pypdf
+python-docx
+psutil
