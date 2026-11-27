@@ -1,4 +1,18 @@
-# Project 03 — Hybrid Enterprise GenAI & Local Model Intelligence Platform
+﻿# Enterprise AI Model Gateway
+
+## 🔐 Reviewer Login – Start Here
+
+| Role | Username | Password |
+|---|---|---|
+| Administrator | `admin` | `Admin@123` |
+| Employee | `employee` | `Employee@123` |
+
+**Demo accounts only. Not for production use.**
+
+Open the application at `/app/` after starting the backend.
+
+---
+# Project 03 â€” Hybrid Enterprise GenAI & Local Model Intelligence Platform
 
 A local-first enterprise RAG assistant built on the supplied Phase 0/Phase 1 gateway and corpus. The additive v2 app is `backend.app_v2:app`; the original Phase 0/1 files are retained unchanged for compatibility.
 
@@ -26,31 +40,3 @@ See [`documentation_v2/runbook.md`](documentation_v2/runbook.md) for full instru
 `backend.main:app` is the untouched Phase 0/Phase 1 starter. Deploy the additive v2 app (`backend.app_v2:app`) using the supplied Dockerfile. This keeps the original compatibility checks passing.
 
 ---
-
-## Reviewer Access � Demo Credentials
-
-Use the following accounts to explore the application.
-
-| Role | Username | Password |
-|---|---|---|
-| Administrator | admin | Admin@123 |
-| Employee | employee | Employee@123 |
-
-**Note:** These are public demo-only credentials. They are not intended for production use.
-
-### Open the application
-
-After starting the backend, visit:
-
-- Application: http://127.0.0.1:8000/app/
-- API documentation: http://127.0.0.1:8000/docs
-
-### What reviewers can explore
-
-- Role-based authentication and access control
-- AI Assistant and RAG functionality
-- Document management and knowledge retrieval
-- System health and model status
-- Administrator dashboard and controls
-
-See `documentation_v2/runbook.md` for setup instructions.
