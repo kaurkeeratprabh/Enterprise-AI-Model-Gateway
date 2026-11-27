@@ -1,0 +1,130 @@
+{
+  "sha256": {
+    "rag_qa_ground_truth_240.csv": "a57db52faacb8b5f9218476e5a827d065fb7152364c67bed2f05248d3af845af",
+    "rag_qa_ground_truth.csv": "4480992626650499823bf52f6b3da63a8aa7798f8cbcd7f4daac69213d071f78"
+  },
+  "dataset_02": {
+    "rows": 240,
+    "unique_questions": 96,
+    "rows_per_question": {
+      "4": 48,
+      "1": 48
+    },
+    "answerable_rows": 192,
+    "unanswerable_rows": 48,
+    "unique_answerable_questions": 48,
+    "unique_unanswerable_questions": 48,
+    "repeated_rows_identical_gold_and_answer": true,
+    "questions_whose_repeated_rows_carry_different_difficulty_labels": 0,
+    "answerable_rows_containing_gold_doc_title_verbatim": "192/192",
+    "gold_id_present_on_unanswerable_rows": "48/48",
+    "gold_id_on_unanswerable_rows_is_the_RELATED_document_not_an_answer_source": true,
+    "answerable_question_templates": 1,
+    "unanswerable_question_templates": 1,
+    "unanswerable_shortcut_tokens(token, frac_unanswerable, frac_answerable)": [
+      [
+        "singapore",
+        1.0,
+        0.0
+      ],
+      [
+        "internal",
+        1.0,
+        0.0
+      ],
+      [
+        "process",
+        1.0,
+        0.0
+      ],
+      [
+        "exact",
+        1.0,
+        0.0
+      ],
+      [
+        "exception",
+        1.0,
+        0.0
+      ],
+      [
+        "limit",
+        1.0,
+        0.0
+      ]
+    ],
+    "corpus_documents_containing_singapore": 0,
+    "keyword_rule_abstain_iff_contains_singapore(accuracy, n_unique)": [
+      1.0,
+      96
+    ]
+  },
+  "dataset_05": {
+    "rows": 240,
+    "unique_questions": 14,
+    "rows_per_question": {
+      "5": 2,
+      "6": 2,
+      "15": 1,
+      "22": 4,
+      "23": 5
+    },
+    "answerable_unique": 13,
+    "unanswerable_unique": 1,
+    "has_gold_document_ids": false,
+    "departments(rows)": {
+      "Finance": 59,
+      "IT Operations": 45,
+      "Human Resources": 23,
+      "Procurement": 23,
+      "Customer Support": 23,
+      "Information Security": 22,
+      "Facilities": 22,
+      "Sales Operations": 23
+    },
+    "categories(unique questions)": {
+      "unanswerable / abstention": 1,
+      "fact retrieval": 3,
+      "multi-condition": 3,
+      "security policy": 1,
+      "safety": 1,
+      "policy reasoning": 1,
+      "multi-hop / threshold": 4
+    },
+    "repeated_rows_identical_reference_answer": true,
+    "keyword_rule_abstain_iff_contains_singapore(accuracy, n_unique)": [
+      0.9286,
+      14
+    ]
+  },
+  "validation_candidate": {
+    "file": "evaluation_data/validation/abstention_candidate_v1.csv",
+    "sha256": "b0b38a6b7ef1f2f4169ff0ddf9eb56b4caed9ab144e79234cb511c6674160df2",
+    "rows": 52,
+    "answerable": 26,
+    "unanswerable": 26,
+    "categories": {
+      "paraphrase": 15,
+      "specific_fact": 6,
+      "two_facts_one_doc": 1,
+      "numeric_threshold": 3,
+      "multi_document": 1,
+      "adjacent_missing_detail": 16,
+      "decoy_nearby_fact": 1,
+      "entity_not_in_corpus": 1,
+      "false_premise": 2,
+      "out_of_scope_topic": 4,
+      "partial_evidence_trap": 1,
+      "out_of_domain_control": 1
+    },
+    "shortcut_tokens(token, frac_unanswerable, frac_answerable)": [],
+    "keyword_rule_abstain_iff_contains_singapore(accuracy, n_unique)": [
+      0.5,
+      52
+    ],
+    "answerable_questions_containing_gold_title_verbatim": 0,
+    "review_status_counts": {
+      "proposed_unreviewed": 52
+    }
+  }
+}

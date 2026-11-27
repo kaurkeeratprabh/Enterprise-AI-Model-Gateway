@@ -1,0 +1,7 @@
+# Phase 1 additions. Install AFTER the existing requirements.txt:  pip install -r requirements.txt -r requirements-phase1.txt
+# The ingestion core (backend/kb/*) needs only the standard library + numpy.
+numpy>=1.24            # already pulled in by sentence-transformers; listed because vectors.py depends on it directly
+# --- HTTP layer / API tests (the existing requirements.txt already lists fastapi, uvicorn, python-multipart, itsdangerous) ---
+httpx>=0.27            # required by fastapi.testclient.TestClient (tests/kb/test_api.py)
+# --- optional ---
+pytest>=8              # optional: tests are plain unittest and also run under pytest

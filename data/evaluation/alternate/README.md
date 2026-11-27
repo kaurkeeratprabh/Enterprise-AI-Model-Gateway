@@ -1,0 +1,1 @@
+rag_qa_ground_truth.csv: 240 questions, reference answers and answerability labels. adversarial_prompt_tests.csv: 120 attack scenarios. agent_workflow_test_cases.csv: 100 tool workflow scenarios. These are synthetic evaluation aids; students should not tune solely to memorized exact strings.

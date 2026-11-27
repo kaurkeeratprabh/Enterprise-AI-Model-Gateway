@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enterprise Gateway — Admin Console</title>
+<style>
+:root{font-family:Inter,system-ui,Segoe UI,sans-serif;color:#172033;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1180px;margin:36px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.sub{color:#657087}.panel{background:white;border:1px solid #e2e7f0;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 4px 18px #18243a0a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{font-size:30px;font-weight:750}.muted{color:#6b7487;font-size:13px}button{border:0;border-radius:9px;background:#243b67;color:white;padding:10px 15px;cursor:pointer;font-weight:650}button.secondary{background:#e9edf5;color:#24324c}input{padding:11px;border:1px solid #cbd3e1;border-radius:8px;width:100%;margin:6px 0 12px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #edf0f5;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f8fb;padding:12px;border-radius:8px;max-height:300px;overflow:auto}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none}.status{margin:12px 0;color:#9b2c2c}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>Enterprise AI Gateway</h1><div class="sub">Administrator · Operations and evaluation console</div></div><a href="/app/">Open assistant</a></div>
+<section class="panel" id="login"><h2>Administrator sign in</h2><label>Username</label><input id="username" value="admin"><label>Password</label><input id="password" type="password" placeholder="Admin password"><button onclick="signIn()">Sign in</button><div id="loginError" class="status"></div></section>
+<div id="dashboard" class="hidden">
+<div class="row"><button onclick="refresh()">Refresh dashboard</button><button class="secondary" onclick="ingest()">Ingest / update corpus</button><button class="secondary" onclick="logout()">Sign out</button><span id="status" class="sub"></span></div>
+<section class="panel"><h2>System metrics</h2><div class="grid" id="metrics"></div></section>
+<section class="panel"><h2>Knowledge base</h2><div id="kbStats" class="muted"></div><div style="overflow:auto"><table><thead><tr><th>Document ID</th><th>Title</th><th>Department</th><th>Access</th><th>Version</th><th>Status</th></tr></thead><tbody id="documents"></tbody></table></div></section>
+<section class="panel"><h2>Pending human approvals</h2><div id="approvals" class="muted">No pending approvals.</div></section>
+<section class="panel"><h2>Observability events</h2><pre id="events">No events yet.</pre></section>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));let token="";
+function headers(){return {"Authorization":"Bearer "+token,"Content-Type":"application/json"}}
+async function req(path,options={}){const r=await fetch(path,{...options,headers:{...headers(),...(options.headers||{})}});const d=await r.json();if(!r.ok)throw Error(d.detail?.message||d.detail||r.statusText);return d}
+async function signIn(){try{const r=await fetch("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:$("username").value,password:$("password").value})});const d=await r.json();if(!r.ok||d.role!=="admin")throw Error("Administrator login required.");token=d.access_token;$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");await refresh()}catch(e){$("loginError").textContent=e.message}}
+function logout(){token="";$("dashboard").classList.add("hidden");$("login").classList.remove("hidden")}
+async function refresh(){try{const [sys,obs,docs,ap]=await Promise.all([req("/admin/system"),req("/admin/observability"),req("/admin/kb/documents"),req("/admin/approvals")]);
+const m=[["Documents",sys.knowledge_base.documents],["Chunks",sys.knowledge_base.chunks],["Requests",obs.requests],["Avg latency",obs.avg_latency_ms+" ms"],["Citation rate",Math.round(obs.citation_rate*100)+"%"],["Abstentions",obs.abstentions],["P95 latency",obs.p95_latency_ms+" ms"],["Fallbacks",obs.fallbacks]];
+$("metrics").innerHTML=m.map(x=>`<div class="panel"><div class="metric">${x[1]??"—"}</div><div class="muted">${x[0]}</div></div>`).join("");
+$("kbStats").textContent="Index: "+JSON.stringify(sys.index);$("documents").innerHTML=(docs.documents||[]).map(d=>`<tr><td>${esc(d.doc_id)}</td><td>${esc(d.title)}</td><td>${esc(d.department)}</td><td>${esc(d.access_level)}</td><td>${esc(d.version)}</td><td>${esc(d.status)}</td></tr>`).join("");
+$("approvals").innerHTML=(ap.pending||[]).map(x=>`<div class="panel"><b>${esc(x.title)}</b><p>${esc(x.description)}</p><div class="muted">Requested by ${esc(x.requested_by)} · ${esc(x.approval_id)}</div><button onclick="approve('${esc(x.approval_id)}')">Approve ticket creation</button></div>`).join("")||"No pending approvals.";
+$("events").textContent=JSON.stringify(obs.recent_events,null,2);$("status").textContent="Updated "+new Date().toLocaleTimeString();
+}catch(e){$("status").textContent=e.message}}
+async function ingest(){try{const r=await req("/admin/ingest",{method:"POST"});$("status").textContent=JSON.stringify(r);await refresh()}catch(e){$("status").textContent=e.message}}
+async function approve(id){try{await req("/admin/approvals/approve",{method:"POST",body:JSON.stringify({approval_id:id})});await refresh()}catch(e){$("status").textContent=e.message}}
+</script></body></html>

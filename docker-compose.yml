@@ -1,0 +1,42 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: enterprise-ollama
+    volumes: [ollama_data:/root/.ollama]
+    ports: ["127.0.0.1:11434:11434"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","ollama","list"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+  api:
+    build: .
+    depends_on:
+      ollama: {condition: service_started}
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
+      OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-llama3.2:1b}
+      ALLOWED_LOCAL_MODELS: ${ALLOWED_LOCAL_MODELS:-qwen2.5:1.5b,llama3.2:1b}
+      APP_ENV: production
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      EMPLOYEE_PASSWORD: ${EMPLOYEE_PASSWORD:?Set EMPLOYEE_PASSWORD in .env}
+      KB_CORPUS_DIR: /app/data/corpus
+      KB_DATA_DIR: /app/data/kb
+      KB_EMBEDDER: ${KB_EMBEDDER:-minilm}
+      RAG_MIN_RERANK_SCORE: ${RAG_MIN_RERANK_SCORE:-0.16}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8000}
+      ALLOW_CLOUD: ${ALLOW_CLOUD:-false}
+      MODEL_ROUTING: local
+      CLOUD_API_BASE: ${CLOUD_API_BASE:-}
+      CLOUD_API_KEY: ${CLOUD_API_KEY:-}
+      CLOUD_MODEL: ${CLOUD_MODEL:-}
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+volumes:
+  ollama_data:

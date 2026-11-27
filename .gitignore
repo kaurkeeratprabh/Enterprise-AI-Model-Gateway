@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+models/
+*.gguf
+*.log
+results/private/
+.DS_Store
+
+backend/.venv_new/
+**/.venv_new/
+
+# Local databases and secrets
+*.db
+*.sqlite3
+secrets/
+credentials.json
+
+# Supplied project reference materials
+reference_material/

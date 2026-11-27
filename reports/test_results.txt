@@ -1,0 +1,7 @@
+Command: GATEWAY_CORPUS_DIR=./data/corpus python -m unittest discover -v -s tests -t .
+
+Ran 197 tests in 7.184s
+OK (skipped=1)
+
+All Phase 0/Phase 1 unit tests and new enterprise safety/tool tests passed.
+The full 48-document corpus integration tests were enabled. The single skipped test is the live MiniLM embedding test, which requires sentence-transformers plus a model download.

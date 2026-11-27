@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise AI | Knowledge Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#302820;--muted:#81766B;--paper:#F3EEE6;--line:#E3D8CA;--coral:#A85F43;--plum:#72513D;--blue:#98765B;--mint:#D9D2C2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 20%,#D9E2B7 0,transparent 30%),radial-gradient(circle at 85% 12%,#9CBFC0 0,transparent 31%),linear-gradient(135deg,#F3EEE6,#E5E8DD)}
+.login-card{width:min(430px,100%);background:#ffffffeb;border:1px solid #fff;border-radius:24px;padding:36px;box-shadow:0 25px 70px #473a3a20;backdrop-filter:blur(14px)}
+.brand-mark{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,#A85F43,#72513D);font-size:23px}
+.login-card h1{font:800 28px Manrope;margin:22px 0 8px}.login-card p{color:var(--muted);font-size:14px;line-height:1.65}
+.field{display:grid;gap:8px;margin:18px 0}.field label{font-size:12px;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;outline:none;color:var(--ink)}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--plum);box-shadow:0 0 0 3px #72513D1c}
+.primary{border:0;border-radius:12px;padding:12px 18px;color:white;font-weight:700;background:linear-gradient(110deg,var(--coral),#c87991 55%,var(--plum));box-shadow:0 8px 18px #72513D28}.primary:hover{filter:saturate(1.12);transform:translateY(-1px)}.login-card .primary{width:100%;margin-top:8px}
+.error{color:#b33a43;font-size:12px;min-height:18px}
+.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+.sidebar{padding:25px 18px;background:#E9E0D4;border-right:1px solid #DDD1C3;display:flex;flex-direction:column;min-height:100vh}
+.brand{display:flex;align-items:center;gap:11px;font:800 17px Manrope;padding:4px 7px 38px}.brand .brand-mark{width:38px;height:38px;border-radius:13px}
+.nav-caption{font-size:10px;letter-spacing:1.5px;color:#8C7B6D;font-weight:800;padding:0 10px 10px}.nav-item{display:flex;align-items:center;gap:11px;text-decoration:none;color:#67584C;padding:12px 13px;border-radius:12px;margin:3px 0;font-size:13px;font-weight:600;cursor:pointer}.nav-item:hover,.nav-item.active{background:#fff;color:#72513D;box-shadow:0 5px 18px #5342380b}.nav-icon{width:20px;text-align:center;font-size:16px}
+.sidebar-foot{margin-top:auto;padding:16px 10px 4px;border-top:1px solid #e2d8d1;color:#8b898e;font-size:11px;line-height:1.6}.local-dot{display:inline-block;width:7px;height:7px;background:#49a77c;border-radius:50%;margin-right:6px}
+.main{min-width:0;display:flex;flex-direction:column}.topbar{height:70px;padding:0 38px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#F3EEE6e8;backdrop-filter:blur(10px)}.crumb{font-size:12px;color:var(--muted)}.top-right{display:flex;align-items:center;gap:13px;font-size:12px;color:var(--muted)}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#E7DED1;color:#72513D;font-weight:800}
+.logout{border:1px solid var(--line);background:white;color:#6f6670;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:700}
+.workspace{width:min(1040px,calc(100% - 64px));margin:0 auto;padding:48px 0 30px;flex:1;display:flex;flex-direction:column}
+.hero{position:relative;overflow:hidden;border-radius:25px;padding:38px 42px 35px;background:linear-gradient(112deg,#72513D 0%,#98765B 58%,#6C8D58 100%);color:white;min-height:230px;box-shadow:0 18px 45px #315B6330}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff72;border-radius:50%;transform:rotate(-24deg);pointer-events:none}.hero:before{width:440px;height:170px;right:-75px;top:38px;box-shadow:0 0 0 12px #ffffff0c,0 0 0 28px #ffffff0c}.hero:after{width:320px;height:120px;right:70px;top:90px}
+.hero-content{position:relative;z-index:1;max-width:650px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;opacity:.88}.hero h1{font:700 clamp(28px,4vw,43px)/1.13 Manrope;letter-spacing:-1.8px;margin:17px 0 11px;max-width:600px}.hero p{font-size:13px;line-height:1.7;max-width:550px;margin:0;color:#fffF}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.chip{border:1px solid #ffffff7a;background:#ffffffdc;color:#5b5470;border-radius:99px;padding:8px 14px;font-size:10px;font-weight:700}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 13px}.section-head h2{font:700 17px Manrope;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.suggestions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.suggestion{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;min-height:115px;transition:.2s;color:var(--ink)}.suggestion:hover{transform:translateY(-3px);box-shadow:0 12px 25px #493c3210;border-color:#d4b8c4}.suggestion .emoji{font-size:20px}.suggestion strong{display:block;font-size:12px;margin:11px 0 5px}.suggestion span{display:block;color:var(--muted);font-size:10px;line-height:1.5}
+.messages{display:flex;flex-direction:column;gap:15px;margin:22px 0}.message{max-width:84%;padding:15px 17px;border-radius:17px;font-size:13px;line-height:1.75;white-space:pre-wrap}.user-message{align-self:flex-end;background:#72513D;color:white;border-bottom-right-radius:5px}.ai-message{align-self:flex-start;background:white;border:1px solid var(--line);border-bottom-left-radius:5px}.message-label{font-size:9px;letter-spacing:1.2px;font-weight:800;color:#a18d9b;margin-bottom:7px}.user-message .message-label{color:#e9deef}.sources{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.source{background:#E7EEDB;color:#496B4E;border-radius:8px;padding:6px 9px;font-size:10px}
+.composer-area{margin-top:auto;position:sticky;bottom:0;padding:16px 0 0;background:linear-gradient(transparent,var(--paper) 18%)}.composer{background:white;border:1px solid #e5dcd8;border-radius:18px;padding:12px 13px;box-shadow:0 12px 32px #40312b0d}.composer textarea{width:100%;border:0;outline:0;resize:vertical;min-height:45px;padding:8px;color:var(--ink);font-size:13px}.composer-bottom{display:flex;align-items:center;justify-content:space-between;padding:5px 5px 0}.hint,.disclaimer{font-size:10px;color:#a09aa0}.disclaimer{text-align:center;margin:11px 0}.send{border:0;border-radius:11px;padding:10px 18px;background:#72513D;color:white;font-size:12px;font-weight:700}.send:disabled{opacity:.5;cursor:wait}.typing{font-size:12px;color:var(--muted)}
+.page-panel{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;margin-top:22px}.page-panel h2{font:700 18px Manrope;margin:0 0 8px}.page-panel p{font-size:12px;color:var(--muted)}
+@media(max-width:900px){.suggestions{grid-template-columns:repeat(2,1fr)}.workspace{width:calc(100% - 42px)}}
+@media(max-width:650px){.app{grid-template-columns:68px minmax(0,1fr)}.sidebar{padding:18px 7px}.brand{padding:3px 7px 30px}.brand-name,.nav-caption,.nav-text,.sidebar-foot{display:none}.nav-item{justify-content:center;padding:13px 4px}.topbar{padding:0 14px}.workspace{width:calc(100% - 28px);padding-top:24px}.hero{padding:28px 24px;min-height:220px}.suggestions{grid-template-columns:1fr 1fr}.suggestion{padding:13px}.message{max-width:96%}.top-right #userRole{display:none}}
+@media(max-width:390px){.suggestions{grid-template-columns:1fr}.hero h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <div class="brand-mark">✦</div><h1>Welcome to your workspace.</h1>
+    <p>Your private company knowledge assistant. Sign in to ask questions and explore approved company information.</p>
+    <div class="field"><label for="loginUsername">Username</label><input id="loginUsername" autocomplete="username" placeholder="Enter username" required></div>
+    <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required></div>
+    <button class="primary" type="submit" id="loginButton">Enter workspace&nbsp; ↗</button>
+    <div class="error" id="loginError"></div>
+  </form>
+</div>
+<div class="app hidden" id="mainApp">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><span class="brand-name">Knowledge Studio</span></div>
+    <div class="nav-caption">WORKSPACE</div>
+    <a class="nav-item active" href="#" id="assistantNav"><span class="nav-icon">✧</span><span class="nav-text">AI Assistant</span></a>
+    <a class="nav-item" href="#" id="documentsNav"><span class="nav-icon">▤</span><span class="nav-text">Documents</span></a>
+    <a class="nav-item" href="#" id="statusNav"><span class="nav-icon">◉</span><span class="nav-text">System status</span></a>
+    <div class="nav-caption" style="margin-top:25px">MANAGE</div>
+    <a class="nav-item" href="/app/admin.html" id="adminLink"><span class="nav-icon">⌘</span><span class="nav-text">Admin studio</span></a>
+    <div class="sidebar-foot">A quieter way to find company knowledge.<br><br><span class="local-dot"></span> Local AI mode</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<strong id="pageCrumb">AI Assistant</strong></div><div class="top-right"><span id="userRole">SECURE WORKSPACE</span><div class="avatar" id="avatar">U</div><button class="logout" onclick="logout()">Log out</button></div></header>
+    <section class="workspace" id="assistantPage">
+      <div class="hero">
+        <div class="hero-content"><div class="eyebrow">YOUR COMPANY KNOWLEDGE, IN ONE PLACE</div><h1>Good questions lead to better work.</h1><p>Ask about company policies, employee information and IT guidelines. I’ll look through the available company documents and show you where the answer came from.</p>
+        <div class="chips"><span class="chip">Document-grounded answers</span><span class="chip">Private workspace</span><span class="chip">Local-first AI</span></div></div>
+      </div>
+      <div class="section-head"><div><h2>Start with a question</h2><p>Choose a topic or ask in your own words.</p></div></div>
+      <div class="suggestions" id="suggestions">
+        <button class="suggestion" onclick="ask('Can I work from home?')"><span class="emoji">🏡</span><strong>Working remotely</strong><span>Understand the work-from-home policy</span></button>
+        <button class="suggestion" onclick="ask('How many paid leaves do employees receive?')"><span class="emoji">🗓️</span><strong>Leave & time off</strong><span>Find annual leave information</span></button>
+        <button class="suggestion" onclick="ask('How should employees protect passwords?')"><span class="emoji">🔐</span><strong>Keeping data safe</strong><span>Learn about security guidelines</span></button>
+        <button class="suggestion" onclick="ask('How can I contact IT support?')"><span class="emoji">🛠️</span><strong>IT support</strong><span>Find help with technical issues</span></button>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="composer-area"><div class="composer"><textarea id="question" rows="2" placeholder="Ask something about your company..." onkeydown="handleKey(event)"></textarea><div class="composer-bottom"><span class="hint">Answers are based on accessible company documents.</span><button class="send" id="sendButton" onclick="sendMessage()">Send&nbsp; ↗</button></div></div><div class="disclaimer">AI can make mistakes. Verify important company information with an authorized source.</div></div>
+    </section>
+    <section class="workspace hidden" id="otherPage"></section>
+  </main>
+</div>
+<script>
+const API_URL = "";
+let authToken = localStorage.getItem("enterprise_admin_token") || "";
+let currentRole = localStorage.getItem("enterprise_user_role") || "";
+const $ = id => document.getElementById(id);
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault(); $("loginButton").disabled = true; $("loginButton").textContent = "Signing in…"; $("loginError").textContent = "";
+  try {
+    const response = await fetch("/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:$("loginUsername").value.trim(),password:$("loginPassword").value})});
+    const data = await response.json(); if(!response.ok) throw new Error(data.detail || "Login failed");
+    authToken=data.access_token; currentRole=data.role;
+    localStorage.setItem("enterprise_admin_token",authToken); localStorage.setItem("enterprise_user_role",currentRole); showApp();
+  } catch(error){$("loginError").textContent=error.message;}
+  finally{$("loginButton").disabled=false;$("loginButton").textContent="Enter workspace ↗";}
+});
+function showApp(){
+  $("loginScreen").classList.add("hidden"); $("mainApp").classList.remove("hidden");
+  $("adminLink").classList.toggle("hidden",currentRole!=="admin");
+  $("avatar").textContent=currentRole==="admin"?"A":"E"; $("userRole").textContent=(currentRole||"user").toUpperCase()+" ACCOUNT";
+}
+function logout(){localStorage.removeItem("enterprise_admin_token");localStorage.removeItem("enterprise_user_role");authToken="";currentRole="";location.reload();}
+if(authToken && currentRole) showApp();
+function setNav(active){["assistantNav","documentsNav","statusNav"].forEach(id=>$(id).classList.toggle("active",id===active));}
+function openAssistant(){setNav("assistantNav");$("pageCrumb").textContent="AI Assistant";$("assistantPage").classList.remove("hidden");$("otherPage").classList.add("hidden");}
+$("assistantNav").onclick=e=>{e.preventDefault();openAssistant();};
+$("documentsNav").onclick=e=>{e.preventDefault();showDocuments();};
+$("statusNav").onclick=e=>{e.preventDefault();showStatus();};
+function ask(text){$("question").value=text;sendMessage();}
+function handleKey(event){if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendMessage();}}
+function addMessage(text,type,sources=[]){
+  const box=document.createElement("div");box.className="message "+type;
+  const label=document.createElement("div");label.className="message-label";label.textContent=type==="user-message"?"YOU":"KNOWLEDGE STUDIO";
+  const content=document.createElement("div");content.textContent=text;box.append(label,content);
+  if(sources.length){const sourceBox=document.createElement("div");sourceBox.className="sources";sources.forEach(source=>{const tag=document.createElement("span");tag.className="source";tag.textContent="▤ "+source;sourceBox.appendChild(tag);});box.appendChild(sourceBox);}
+  $("messages").appendChild(box);box.scrollIntoView({behavior:"smooth",block:"end"});
+}
+async function sendMessage(){
+  const input=$("question"),button=$("sendButton"),question=input.value.trim();if(!question||button.disabled)return;
+  $("suggestions").classList.add("hidden");addMessage(question,"user-message");input.value="";button.disabled=true;button.textContent="Thinking…";
+  const typing=document.createElement("div");typing.className="typing";typing.textContent="Looking through company documents…";$("messages").appendChild(typing);
+  try{
+    const response=await fetch(API_URL+"/ask",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+authToken},body:JSON.stringify({question})});
+    const data=await response.json();if(response.status===401){logout();throw new Error("Your session expired. Please sign in again.");}
+    if(!response.ok)throw new Error(data.detail||"The request could not be completed.");
+    typing.remove();addMessage(data.answer||"I couldn't generate an answer.", "ai-message",data.sources||[]);
+  }catch(error){typing.remove();addMessage("I couldn't reach the assistant. "+error.message,"ai-message");}
+  finally{button.disabled=false;button.textContent="Send ↗";input.focus();}
+}
+async function showDocuments(){
+  setNav("documentsNav");$("pageCrumb").textContent="Documents";$("assistantPage").classList.add("hidden");$("otherPage").classList.remove("hidden");
+  $("otherPage").innerHTML=`<div class="eyebrow">KNOWLEDGE BASE</div><h1>Company documents</h1><p class="subtitle">The assistant searches documents according to your account's access permissions.</p><div class="page-panel"><h2>Document access</h2><p>Document uploads and management are handled by an administrator. Your search results only include documents your account is allowed to access.</p></div>`;
+}
+async function showStatus(){
+  setNav("statusNav");$("pageCrumb").textContent="System status";$("assistantPage").classList.add("hidden");$("otherPage").classList.remove("hidden");
+  $("otherPage").innerHTML=`<div class="eyebrow">SYSTEM OVERVIEW</div><h1>Workspace status</h1><p class="subtitle">A quick check of the local AI service.</p><div class="page-panel"><h2 id="healthTitle">Checking services…</h2><p id="healthDetail">Connecting to the application health endpoint.</p></div>`;
+  try{const r=await fetch("/health");const d=await r.json();$("healthTitle").textContent=r.ok?"Application online":"Application unavailable";$("healthDetail").textContent=JSON.stringify(d,null,2);}catch(e){$("healthTitle").textContent="Could not reach server";$("healthDetail").textContent=e.message;}
+}
+</script>
+</body></html>

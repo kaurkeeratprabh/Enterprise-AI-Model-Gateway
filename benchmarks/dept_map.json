@@ -1,0 +1,11 @@
+{
+  "_comment": "Dataset 05 'expected_department' names -> corpus front-matter 'department' values. Taken from the Phase 0 script (DEPT_MAP). Only names differ; no document-level assumption is made.",
+  "IT Operations": "IT",
+  "Human Resources": "HR",
+  "Finance": "Finance",
+  "Procurement": "Procurement",
+  "Customer Support": "Customer Support",
+  "Sales Operations": "Sales Operations",
+  "Information Security": "Information Security",
+  "Facilities": "Facilities"
+}
